@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milktea POS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <section id="view-pos" class="view active">
+        <div class="pos-container">
+            <main class="menu-section glass-panel">
+                <header class="pos-header">
+                    <div class="logo-area-small">
+                        <img src="assets/logo.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3081/3081162.png'">
+                        <h2>Milktea Menu</h2>
+                    </div>
+                    <div class="search-bar">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="search-input" placeholder="Search drinks..." onkeyup="pos.filterSearch()">
+                    </div>
+                </header>
+
+                <div id="product-grid" class="grid"></div>
+            </main>
+
+            <aside class="cart-section glass-panel">
+                <div class="cart-header">
+                    <h3>Current Order</h3>
+                    <button class="text-btn" onclick="pos.clearCart()">Clear All</button>
+                </div>
+
+                <div id="cart-list" class="cart-list"></div>
+
+                <div class="cart-footer">
+                    <div class="row">
+                        <span>Customer Name</span>
+                        <input type="text" id="customer-name" placeholder="Name / Number">
+                    </div>
+                    <div class="row total-row">
+                        <span>Total</span>
+                        <span id="cart-total">₱0.00</span>
+                    </div>
+                    <button class="pay-btn" onclick="pos.processPayment()">CHARGE</button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- RECEIPT MODAL -->
+    <div id="receipt-modal" class="modal hidden">
+        <div class="modal-content">
+            <div id="receipt-paper" class="receipt-paper">
+                <div class="receipt-header">
+                    <img src="assets/logo.png" onerror="this.style.display='none'">
+                    <h2>Milktea Station</h2>
+                    <p>Freshly Brewed</p>
+                    <p class="receipt-meta"><span id="rec-date"></span> <span id="rec-time"></span></p>
+                </div>
+                <hr>
+                <div class="receipt-info">
+                    <p>Order #: <span id="rec-id">...</span></p>
+                    <p>Cust: <span id="rec-name">...</span></p>
+                </div>
+                <hr>
+                <div id="rec-items" class="receipt-items"></div>
+                <hr>
+                <div class="receipt-total">
+                    <h3>TOTAL</h3>
+                    <h3>₱<span id="rec-total">0.00</span></h3>
+                </div>
+                <div class="receipt-footer">
+                    <p>Thank you!</p>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-print" onclick="window.print()">Print</button>
+                <button class="btn-new" onclick="pos.finishOrder()">New Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content options-box">
+            <h2 id="opt-title">Product</h2>
+            
+            <div class="options-grid">
+                <div>
+                    <label>Size</label>
+                    <div class="btn-group">
+                        <button class="opt-btn active" onclick="pos.setSize('M', 1)">M</button>
+                        <button class="opt-btn" onclick="pos.setSize('L', 1.2)">L</button>
+                    </div>
+                </div>
+                <div>
+                    <label>Qty</label>
+                    <div class="btn-group">
+                        <button class="opt-btn" onclick="pos.setQty(-1)">-</button>
+                        <span id="opt-qty" class="qty-display">1</span>
+                        <button class="opt-btn" onclick="pos.setQty(1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <label>Service Type</label>
+                <div class="btn-group" style="justify-content: center;">
+                    <button class="type-btn active" id="btn-dine" onclick="pos.setTempType('Dine In')">
+                        <i class='bx bxs-cup'></i> Dine In
+                    </button>
+                    <button class="type-btn" id="btn-take" onclick="pos.setTempType('Take Out')">
+                        <i class='bx bxs-shopping-bag'></i> Take Out
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-confirm" onclick="pos.confirmAdd()">Add - ₱<span id="opt-price">0.00</span></button>
+            <button class="btn-cancel" onclick="ui.closeModal('product-modal')">Cancel</button>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER (For Alerts) -->
+    <div id="toast-container"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/pos.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="admin-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>Admin Panel</h2>
+            <button class="nav-btn active" onclick="admin.showTab('tab-orders')"><i class='bx bx-list-ul'></i> Queue / Orders</button>
+            <button class="nav-btn" onclick="admin.showTab('tab-menu')"><i class='bx bx-coffee'></i> Menu Management</button>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="admin-content">
+            
+            <!-- ORDERS -->
+            <section id="tab-orders">
+                <h1 class="section-title">Active Queue</h1>
+                <div id="orders-grid" class="order-grid">
+                    <p>Loading orders...</p>
+                </div>
+            </section>
+
+            <!-- MENU -->
+            <section id="tab-menu" class="hidden">
+                <h1 class="section-title">Manage Menu</h1>
+                
+                <div class="menu-form">
+                    <input type="hidden" id="edit-id"> 
+                    <input type="text" id="p-name" placeholder="Product Name">
+                    <input type="number" id="p-price" placeholder="Base Price">
+                    <input type="text" id="p-img" placeholder="Image URL">
+                    <button id="save-btn" class="btn btn-primary" onclick="admin.saveProduct()">+ Add Product</button>
+                    <button id="cancel-edit" class="btn btn-cancel hidden" onclick="admin.resetForm()">Cancel</button>
+                </div>
+
+                <table class="menu-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Base Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menu-list"></tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
